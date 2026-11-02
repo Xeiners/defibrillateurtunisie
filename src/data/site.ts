@@ -42,7 +42,7 @@ export type Contact = {
 export const contact: Contact = {
   // TODO client : confirmer le domaine réel.
   email: 'contact@defib.tn',
-  phone: '71 714 063',
+  phone: '53 629 252',
   city: 'Tunis, Tunisie',
 }
 
@@ -62,5 +62,5 @@ export const socialLinks: SocialLink[] = [
 /** Armoire murale en 3D, présentée dans la section des packs. */
 export const cabinetModel = {
   src: '/aed-wall-cabinet.glb',
-  alt: 'Armoire murale pour défibrillateur, manipulable en trois dimensions',
+  alt: 'Armoire murale Defibrillateur.TN avec son défibrillateur, manipulable en trois dimensions',
 } as const

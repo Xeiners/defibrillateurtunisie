@@ -35,31 +35,33 @@ export type HeroSlide = {
 export const heroSlides: HeroSlide[] = [
   {
     id: 'armoire',
-    src: '/header/image2.jpg',
+    src: '/caroussel/image2.jpg',
     alt: 'Armoire murale ZOLL avec son défibrillateur et sa signalétique, posée sur un mur',
     title: 'Armoire murale',
     caption: 'Le défibrillateur protégé, visible et signalé.',
     link: { label: 'Voir les packs', href: '/#offres' },
-    focus: '50% 62%',
+    // Armoire et panneaux occupent le centre de la photo, du tiers au 70 %.
+    focus: '52% 50%',
   },
   {
     id: 'installation',
-    src: '/caroussel/armoire-chalet.jpg',
-    alt: 'Armoire murale avec défibrillateur fixée sur la façade en bois d’un refuge',
+    src: '/caroussel/installation.jpg',
+    alt: 'Un technicien Cardio Life place le défibrillateur dans son armoire murale, à côté de la signalétique',
     title: 'Installation',
     caption: 'Posé chez vous par nos techniciens, au bon endroit.',
     link: { label: 'Demander une pose', href: '/devis' },
-    // L'armoire est à gauche de la photo : on la cale au bord gauche du cadre.
-    focus: '0% 50%',
+    // Le technicien et l'armoire occupent la moitié gauche de la photo.
+    focus: '45% 40%',
   },
   {
     id: 'maintenance',
-    src: '/bentoMain/image2.png',
-    alt: 'Deux défibrillateurs ZOLL au bord d’un terrain de football',
+    src: '/caroussel/MAINTENANCE.png',
+    alt: 'Armoire murale et défibrillateur Schiller posés sur une table avec leurs électrodes et leurs panneaux de fléchage DAE',
     title: 'Maintenance',
     caption: 'Électrodes, batterie, contrôles : toujours prêt.',
     link: { label: 'Comment on l’entretient', href: '/faq#installation' },
-    focus: '55% 85%',
+    // Armoire et appareil occupent le haut de la photo, du 20 au 90 %.
+    focus: '55% 30%',
   },
   {
     id: 'formation',
@@ -88,7 +90,7 @@ export const sectors: Sector[] = [
   { id: 'ecoles', label: 'Écoles', hint: 'Élèves et profs' },
   { id: 'sport', label: 'Salles de sport', hint: 'Effort intense' },
   { id: 'restaurants', label: 'Restaurants', hint: 'Clients et équipe' },
-  { id: 'hotels', label: 'Hôtels', hint: 'Voyageurs' },
+  { id: 'hotels', label: 'Hôtels', hint: 'Touristes' },
   { id: 'entreprises', label: 'Entreprises', hint: 'Salariés' },
   { id: 'commerces', label: 'Commerces', hint: 'Forte affluence' },
   { id: 'sante', label: 'Cliniques', hint: 'Patients fragiles' },
@@ -202,20 +204,20 @@ export const stats: Stat[] = [
  *
  * ESTIMATION, pas un relevé : la courbe applique la règle communément citée
  * d'environ −10 points de survie par minute sans défibrillation, à partir de
- * ~70 % la première minute. À faire valider par votre référent médical, ou à
+ * 90 % la première minute. À faire valider par votre référent médical, ou à
  * remplacer par des données publiées.
  */
 export const survivalByMinute = [
-  { minute: 1, survival: 70 },
-  { minute: 2, survival: 60 },
-  { minute: 3, survival: 50 },
-  { minute: 4, survival: 40 },
-  { minute: 5, survival: 30 },
-  { minute: 6, survival: 20 },
-  { minute: 7, survival: 10 },
-  { minute: 8, survival: 5 },
-  { minute: 9, survival: 3 },
-  { minute: 10, survival: 1 },
+  { minute: 1, survival: 90 },
+  { minute: 2, survival: 80 },
+  { minute: 3, survival: 70 },
+  { minute: 4, survival: 60 },
+  { minute: 5, survival: 50 },
+  { minute: 6, survival: 40 },
+  { minute: 7, survival: 30 },
+  { minute: 8, survival: 20 },
+  { minute: 9, survival: 10 },
+  { minute: 10, survival: 0 },
 ]
 
 export type RescueStep = {
@@ -236,7 +238,7 @@ export const rescueSteps: RescueStep[] = [
   {
     id: 'reconnaitre',
     title: 'Reconnaître l’arrêt',
-    body: 'La personne **s’effondre**, ==ne répond pas== quand on lui parle et ==ne respire plus normalement==.',
+    body: 'La personne **s’effondre**, ==ne répond pas==, ==ne réagit pas== et ==ne respire pas==.',
     background: '#fff6db',
   },
   {

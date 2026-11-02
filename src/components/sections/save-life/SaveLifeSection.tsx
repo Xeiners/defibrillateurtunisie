@@ -88,7 +88,7 @@ function StepCard({ step, index }: { step: RescueStep; index: number }) {
     <article
       className={cn(
         'flex h-full flex-col overflow-hidden rounded-lg border bg-white',
-        isLast ? 'border-2 border-urgent-600 shadow-[0_18px_40px_-24px_rgb(216_30_39/0.55)]' : 'border-navy-100',
+        isLast ? 'border-2 border-urgent-600 shadow-[0_18px_40px_-24px_rgb(6_135_74/0.55)]' : 'border-navy-100',
       )}
     >
       {/* Hauteur FIXE et fond propre à l'illustration : les dessins n'ont ni la
@@ -146,7 +146,7 @@ function ClosingBanner() {
         </span>
         <div>
           <p className="text-[clamp(1.125rem,2vw,1.5rem)] leading-tight font-bold">
-            {locale === 'en' ? 'What if it happened on your premises, without a defibrillator?' : 'Et si ça arrivait chez vous, sans défibrillateur ?'}
+            {locale === 'en' ? 'What if it happened on your premises?' : 'Et si ça arrivait chez vous ?'}
           </p>
           <p className="mt-1.5 text-[14px] leading-snug text-urgent-50">
             {locale === 'en' ? <>The 4<sup>th</sup> action becomes impossible: emergency services arrive too late for that step. The device must already be on site.</> : <>Le 4<sup>e</sup> geste devient impossible : les secours arrivent trop tard pour celui-là. L’appareil doit déjà être sur place.</>}

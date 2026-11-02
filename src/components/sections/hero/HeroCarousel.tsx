@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, CaretRight } from '@phosphor-icons/react'
-import { AedSign } from '@/components/ui/AedSign'
+import { CabinetModel } from '@/components/ui/CabinetModel'
+import { MorphingAedSign } from '@/components/ui/MorphingAedSign'
 import { usePrefersReducedMotion } from '@/animations/usePrefersReducedMotion'
 import { heroSlides } from '@/data/landing'
 import { cn } from '@/lib/cn'
@@ -8,6 +9,9 @@ import { useLocale } from '@/i18n/LocaleProvider'
 
 /** Temps d'affichage d'une photo. */
 const SLIDE_DURATION = 5500
+
+/** Le point `lg` de Tailwind. */
+const WIDE_QUERY = '(min-width: 64rem)'
 
 /**
  * Fondu vers le blanc de la page : par le haut en mobile, où la photo passe
@@ -27,7 +31,8 @@ const FADE_CLASS =
  * zoom.
  *
  * Le panneau « Ce site est équipé d'un défibrillateur » reste posé au premier
- * plan, dans la zone de fondu.
+ * plan, dans la zone de fondu, et passe par les trois panneaux que l'on pose
+ * chez le client (voir `MorphingAedSign`).
  */
 export function HeroCarousel() {
   const { locale, t } = useLocale()
@@ -47,6 +52,16 @@ export function HeroCarousel() {
     )
     return () => window.clearTimeout(timer)
   }, [isPaused, active, total])
+
+  // Le panneau ne change de forme qu'en grand écran : plus bas, le titre de la
+  // photo est au-dessus de lui, et la forme verticale monterait dessus.
+  const [isWide, setIsWide] = useState(() => window.matchMedia(WIDE_QUERY).matches)
+  useEffect(() => {
+    const query = window.matchMedia(WIDE_QUERY)
+    const onChange = () => setIsWide(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
 
   return (
     <div
@@ -148,17 +163,25 @@ export function HeroCarousel() {
       </button>
 
       {/* Le panneau DAE, toujours au premier plan : un autocollant posé sur la
-          photo, pas un élément de celle-ci. En mobile, il est assez large pour
-          que son texte tienne sur deux lignes, et l'étiquette « À coller » est
-          retirée : sans cela, il montait jusque sur le bouton du titre. */}
+          photo, pas un élément de celle-ci. En mobile, en haut à droite, dans
+          le fondu du haut, loin du titre et du bouton du bas. En grand écran,
+          il passe en haut à gauche, dans le blanc du fondu : il grandit alors
+          vers le bas en changeant de forme, loin du titre. */}
       <div
         data-anim="pop"
-        className="sticker-slap absolute bottom-4 left-2 z-10 w-[220px] origin-bottom-left sm:bottom-6 sm:left-3 sm:w-[235px] lg:bottom-8 lg:-left-16"
+        className="sticker-slap absolute top-1 right-2 z-10 origin-top-right scale-[0.7] sm:top-3 sm:right-4 sm:scale-[0.85] lg:top-10 lg:right-auto lg:-left-24 lg:origin-top-left"
       >
-        <p className="mb-1 ml-1 hidden rotate-2 rounded-sm bg-navy-950 px-2 py-0.5 text-[10px] font-bold tracking-wide whitespace-nowrap text-white uppercase sm:inline-block">
-          {locale === 'en' ? 'Display this sign on your premises' : 'À coller dès maintenant chez vous'}
-        </p>
-        <AedSign size="sm" />
+        <MorphingAedSign isMorphing={isWide} />
+      </div>
+
+      {/* L'armoire en 3D, la même que dans la section des packs, posée en bas
+          à gauche dans le blanc du fondu. Grand écran seulement : plus bas,
+          le titre de la photo et le panneau occupent déjà ce coin. Au-dessus
+          du lien de la photo, sinon on ne pourrait pas la faire tourner. */}
+      {/* Le cadre du modèle est plus large que l'armoire : décalé vers la
+          gauche pour que l'armoire tombe à l'aplomb du panneau DAE. */}
+      <div className="absolute -bottom-2 -left-45 z-10 hidden w-80 lg:block xl:-left-47 xl:w-88">
+        <CabinetModel className="h-76 xl:h-84" />
       </div>
     </div>
   )

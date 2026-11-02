@@ -38,19 +38,26 @@
   --color-brand-800: #066a3b;
   --color-brand-900: #064e2d;
 
-  /* ---- Rouge urgence : actions principales et chiffres « choc ».
-         Le cran 600 est l'aplat des boutons (blanc dessus : 4,9:1) ; sur fond
-         clair, le texte rouge passe par 700. --------------------------------- */
-  --color-urgent-50: #fff1f1;
-  --color-urgent-100: #ffe0e0;
-  --color-urgent-200: #ffc6c6;
-  --color-urgent-300: #ff9b9b;
-  --color-urgent-400: #ff5f5f;
-  --color-urgent-500: #f5343a;
-  --color-urgent-600: #d81e27;
-  --color-urgent-700: #b3161e;
-  --color-urgent-800: #93171d;
-  --color-urgent-900: #7a191e;
+  /* ---- Vert : couleur PRINCIPALE, actions et chiffres « choc ». Le nom
+         `urgent` est resté de l'ancien rouge, pour ne pas toucher aux
+         composants. Le cran 600 est l'aplat des boutons (blanc dessus :
+         4,6:1) ; sur fond clair, le texte vert passe par 700. ------------- */
+  --color-urgent-50: #ecfdf3;
+  --color-urgent-100: #d1fae2;
+  --color-urgent-200: #a6f2c8;
+  --color-urgent-300: #6ee3a6;
+  --color-urgent-400: #34cc80;
+  --color-urgent-500: #10b263;
+  --color-urgent-600: #06874a;
+  --color-urgent-700: #066b3c;
+  --color-urgent-800: #08552f;
+  --color-urgent-900: #0a4628;
+
+  /* ---- Rouge alerte : l'ancien rouge principal, gardé pour ce qui dit le
+         danger (les chiffres de l'arrêt cardiaque). ----------------------- */
+  --color-alert-400: #ff5f5f;
+  --color-alert-500: #f5343a;
+  --color-alert-600: #d81e27;
 
   /* ---- Vert DAE : coches, éléments inclus, disponibilité. --------------- */
   --color-aed-50: #ebfbf2;

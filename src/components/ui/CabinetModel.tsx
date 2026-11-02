@@ -25,7 +25,12 @@ export function CabinetModel({ className }: { className?: string }) {
     let isCurrent = true
 
     import('@google/model-viewer')
-      .then(() => {
+      .then(({ ModelViewerElement }) => {
+        // Par défaut, model-viewer baisse la résolution jusqu'à 50 % quand la
+        // page est chargée, et l'armoire, toujours en rotation, ne repasse
+        // jamais en pleine résolution : l'étiquette devient floue. Le modèle
+        // est petit, le rendu à 100 % ne coûte presque rien.
+        ModelViewerElement.minimumRenderScale = 1
         if (isCurrent) setIsViewerReady(true)
       })
       .catch(() => {

@@ -116,25 +116,18 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Le téléphone commercial n'apparaît que s'il est renseigné. Numéro
-              en toutes lettres dès la tablette ; en mobile, et entre `lg` et
-              `xl` où les liens prennent la place, il se réduit au combiné. */}
-          {contact.phone !== '' && (
-            <a
-              href={phoneHref}
-              aria-label={`${locale === 'en' ? 'Call us:' : 'Nous appeler :'} ${contact.phone}`}
-              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-urgent-50 px-2.5 text-[14px] font-bold whitespace-nowrap text-urgent-700 tabular-nums transition-colors hover:bg-urgent-600 hover:text-white md:px-3.5 lg:px-2.5 xl:px-3.5"
-            >
-              <Phone size={16} weight="fill" aria-hidden="true" />
-              <span className="hidden md:inline lg:hidden xl:inline">{contact.phone}</span>
-            </a>
-          )}
-
           <LanguageSwitch />
 
-          <Button href={actions.quote.href} size="sm" className="hidden sm:inline-flex">
-            {t(actions.quote.short)}
-          </Button>
+          {/* Seul appel à l'action de la barre : le numéro, qui appelle d'un
+              clic. En mobile, la place manque : il se réduit au combiné. */}
+          <a
+            href={phoneHref}
+            aria-label={`${locale === 'en' ? 'Contact us:' : 'Contactez-nous :'} ${contact.phone}`}
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-urgent-50 px-2.5 text-[14px] font-bold whitespace-nowrap text-urgent-700 tabular-nums transition-colors hover:bg-urgent-600 hover:text-white sm:px-3.5"
+          >
+            <Phone size={16} weight="fill" aria-hidden="true" />
+            <span className="hidden sm:inline">{contact.phone}</span>
+          </a>
 
           <button
             type="button"

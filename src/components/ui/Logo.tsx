@@ -31,10 +31,9 @@ export function Logo({ tone = 'light', size = 'md', className }: LogoProps) {
         width={103}
         height={19}
         // Le logo est très allongé (5,4:1) : sa hauteur suffit à fixer sa
-        // largeur. En mobile, 32 px de haut en font déjà 175 de large, la place
+        // largeur. En mobile, 28 px de haut en font déjà 150 de large, la place
         // laissée par le téléphone, la langue et le menu.
-        className={cn('w-auto shrink-0', size === 'lg' ? 'h-8 sm:h-10 lg:h-11' : 'h-8 sm:h-9')}
-      />
-    </a>
+        className={cn('w-auto shrink-0', size === 'lg' ? 'h-7 sm:h-8 lg:h-9' : 'h-8 sm:h-9')}
+      />    </a>
   )
 }

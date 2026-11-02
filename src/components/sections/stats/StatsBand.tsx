@@ -40,33 +40,33 @@ export function StatsBand() {
   const otherStats = stats.filter((stat) => stat.id !== 'minute' && stat.id !== 'survie')
 
   return (
-    <section aria-labelledby="chiffres-titre" className="on-dark bg-navy-950 py-14 sm:py-20 overflow-x-clip">
+    <section aria-labelledby="chiffres-titre" className="border-b border-navy-100 bg-white py-14 sm:py-20 overflow-x-clip">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[5fr_7fr] lg:items-end lg:gap-16">
         <div>
-          <p data-anim="left" className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.12em] text-navy-300 uppercase">
-            <span aria-hidden="true" className="h-px w-6 bg-urgent-500" />
+          <p data-anim="left" className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.12em] text-navy-500 uppercase">
+            <span aria-hidden="true" className="h-px w-6 bg-alert-500" />
             {locale === 'en' ? 'What is at stake' : 'Ce qui se joue'}
           </p>
 
           <h2
             id="chiffres-titre"
             data-anim="words"
-            className="mt-4 text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-bold tracking-[-0.03em] text-white"
+            className="mt-4 text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-bold tracking-[-0.03em] text-navy-950"
           >
             <SplitWords text={locale === 'en' ? 'Every minute without a defibrillator:' : 'Chaque minute sans défibrillateur :'} />{' '}
-            <SplitWords text={locale === 'en' ? '10% lower survival.' : '10 % de survie en moins.'} className="text-urgent-400" />
+            <SplitWords text={locale === 'en' ? '10% lower survival.' : '10 % de survie en moins.'} className="text-alert-600" />
           </h2>
 
           {/* Ce que la courbe ne montre pas : le temps du cerveau, et qui est touché. */}
-          <dl className="mt-8 flex flex-col divide-y divide-white/10 border-y border-white/10">
+          <dl className="mt-8 flex flex-col divide-y divide-navy-100 border-y border-navy-100">
             {otherStats.map((stat) => (
               <div key={stat.id} data-anim="up" className="flex items-baseline gap-3 py-3.5">
                 <StatIcon id={stat.id} />
-<dd className="tabular shrink-0 text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-bold tracking-[-0.03em] text-white">
+<dd className="tabular shrink-0 text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-bold tracking-[-0.03em] text-navy-950">
                   <span data-count={stat.count}>{stat.count}</span>
-                  <span className="text-[0.55em] text-urgent-400">{t(stat.suffix)}</span>
+                  <span className="text-[0.55em] text-alert-600">{t(stat.suffix)}</span>
                 </dd>
-                <dt className="text-[14px] leading-snug text-navy-300">{t(stat.label)}</dt>
+                <dt className="text-[14px] leading-snug text-navy-600">{t(stat.label)}</dt>
               </div>
             ))}
           </dl>
@@ -84,7 +84,7 @@ function StatIcon({ id }: { id: string }) {
   if (!Icon) return null
 
   return (
-    <span className="grid size-11 shrink-0 self-center place-items-center rounded-full bg-urgent-600/15 text-urgent-400">
+    <span className="grid size-11 shrink-0 self-center place-items-center rounded-full bg-alert-600/10 text-alert-600">
       <Icon size={22} weight="duotone" aria-hidden="true" />
     </span>
   )
@@ -101,17 +101,17 @@ function SurvivalChart() {
   const { locale } = useLocale()
   return (
     <figure className="min-w-0">
-      <figcaption className="text-[15px] font-semibold text-white">
+      <figcaption className="text-[15px] font-semibold text-navy-950">
         {locale === 'en' ? 'Chances of survival, minute by minute' : 'Chances de survie, minute par minute'}
       </figcaption>
 
       {/* Légende : ce que disent les deux bouts de la courbe. */}
       <ul className="mt-3 flex list-none flex-wrap gap-x-5 gap-y-2">
-        <li className="flex items-center gap-2 text-[13px] text-navy-200">
-          <Heartbeat size={18} weight="fill" className="text-urgent-400" aria-hidden="true" />
+        <li className="flex items-center gap-2 text-[13px] text-navy-700">
+          <Heartbeat size={18} weight="fill" className="text-alert-600" aria-hidden="true" />
           {locale === 'en' ? '1 to 3 min: the heart can restart' : '1 à 3 min : le cœur peut repartir'}
         </li>
-        <li className="flex items-center gap-2 text-[13px] text-navy-400">
+        <li className="flex items-center gap-2 text-[13px] text-navy-500">
           <Skull size={18} weight="fill" aria-hidden="true" />
           {locale === 'en' ? 'After 10 min: almost no chance' : 'Après 10 min : quasi aucune chance'}
         </li>
@@ -119,9 +119,9 @@ function SurvivalChart() {
 
       <div className="relative mt-4 h-55 sm:h-70">
         {/* Repère à 50 % : une seule ligne, en retrait. */}
-        <div aria-hidden="true" className="absolute inset-x-0 border-t border-dashed border-white/15"
+        <div aria-hidden="true" className="absolute inset-x-0 border-t border-dashed border-navy-200"
           style={{ bottom: `${barHeight(50)}%` }}>
-          <span className="absolute -top-2 right-0 bg-navy-950 pl-2 text-[11px] text-navy-400">50 %</span>
+          <span className="absolute -top-2 right-0 bg-white pl-2 text-[11px] text-navy-500">50 %</span>
         </div>
 
         <ul data-anim="grow" className="flex h-full list-none items-end gap-1 sm:gap-2">
@@ -137,7 +137,7 @@ function SurvivalChart() {
               >
                 <span
                   data-bar
-                  className="w-full rounded-t-sm bg-urgent-500 transition-colors duration-300 group-hover:bg-urgent-400 group-focus-visible:bg-urgent-400"
+                  className="w-full rounded-t-sm bg-alert-500 transition-colors duration-300 group-hover:bg-alert-600 group-focus-visible:bg-alert-600"
                   style={{ height: `${barHeight(point.survival)}%` }}
                 />
 
@@ -168,7 +168,7 @@ function SurvivalChart() {
                 {/* Valeur : toujours visible aux deux bouts, au survol ailleurs. */}
                 <span
                   className={
-                    'tabular pointer-events-none absolute inset-x-0 text-center text-[12px] font-bold text-white transition-opacity duration-200 ' +
+                    'tabular pointer-events-none absolute inset-x-0 text-center text-[12px] font-bold text-navy-900 transition-opacity duration-200 ' +
                     (isFirst || isLast
                       ? 'opacity-100'
                       : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100')
@@ -184,7 +184,7 @@ function SurvivalChart() {
       </div>
 
       {/* Axe des minutes, sous les barres. */}
-      <div className="mt-2 border-t border-white/10 pt-2">
+      <div className="mt-2 border-t border-navy-100 pt-2">
         <ul className="flex list-none gap-1 sm:gap-2">
           {survivalByMinute.map((point) => (
             <li key={point.minute} className="tabular flex-1 text-center text-[11px] text-navy-400 sm:text-[12px]">

@@ -3,17 +3,17 @@ export const CURRENCY = 'DT'
 /**
  * Boutique d'achat du groupe, proposée à qui préfère posséder l'appareil.
  *
- * Les couleurs sont celles de son logo. Le orange de marque (#e17825) ne tient
- * que 3:1 sous du blanc : il décore, et c'est le cran foncé qui porte le
- * bouton (4,95:1).
+ * Les couleurs sont celles de sa nouvelle charte, le bleu #2563eb, même si le
+ * logo est resté orange. Ce bleu tient 5,17:1 sous du blanc : il porte le
+ * bouton tel quel, et un cran plus foncé au survol.
  */
 export const purchaseSite = {
   label: 'Cardiolife.tn',
   href: 'https://cardiolife.tn',
   logo: '/logo-cardiolife.jpg',
-  brand: '#e17825',
-  brandDeep: '#b4550c',
-  brandDeeper: '#a54c08',
+  brand: '#2563eb',
+  brandDeep: '#2563eb',
+  brandDeeper: '#1d4ed8',
 }
 
 export type PackFeature = {
@@ -56,10 +56,10 @@ export type Pack = {
  */
 export const packIncludes = [
   { icon: 'cabinet', label: 'Armoire murale et signalétique' },
-  { icon: 'battery', label: 'Électrodes et batterie neuves' },
+  { icon: 'battery', label: 'Électrodes et batterie' },
   { icon: 'install', label: 'Installation et mise en service' },
   { icon: 'maintenance', label: 'Maintenance et contrôles réguliers' },
-  { icon: 'replace', label: 'Remplacement sous 72 h' },
+  { icon: 'replace', label: 'Intervention sous 72 h' },
   { icon: 'support', label: 'Assistance téléphonique' },
 ]
 
@@ -82,7 +82,7 @@ export const packs: Pack[] = [
   {
     id: 'essentiel',
     name: 'Essentiel',
-    device: 'Philips HeartStart HS1',
+    device: 'Mindray BeneHeart C2',
     deviceType: 'Semi-automatique',
     summary: 'Un appareil simple, prêt à l’emploi.',
     terms: [

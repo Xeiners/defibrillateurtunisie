@@ -35,7 +35,7 @@ export function Hero() {
           <p data-anim="left" className="flex items-center gap-2.5 text-[15px] font-semibold text-navy-800 sm:text-[17px]">
             <TunisiaFlag className="h-4.5 w-auto sm:h-5" />
             <span>
-              <span className="text-urgent-600">{locale === 'en' ? 'No. 1 in Tunisia' : 'N°1 en Tunisie'}</span> · {locale === 'en' ? 'The first AED rental service' : 'Premier service de location de DAE'}
+              <span className="text-alert-600">{locale === 'en' ? 'No. 1 in Tunisia' : 'N°1 en Tunisie'}</span> · {locale === 'en' ? 'The first AED rental service' : 'Premier service de location de DAE'}
             </span>
           </p>
 

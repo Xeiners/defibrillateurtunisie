@@ -309,7 +309,7 @@ function SectorTile({ sector }: { sector: Sector }) {
     <article className="group relative flex h-full flex-col rounded-lg border border-navy-100 bg-white p-2 transition-[border-color,translate,scale] duration-500 ease-smooth hover:-translate-y-1 hover:border-urgent-200">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-lg opacity-0 shadow-[0_10px_20px_-16px_rgb(216_30_39/0.35)] transition-opacity duration-500 ease-smooth group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-lg opacity-0 shadow-[0_10px_20px_-16px_rgb(6_135_74/0.35)] transition-opacity duration-500 ease-smooth group-hover:opacity-100"
       />
 
       <div className="relative grid aspect-[5/3] place-items-center overflow-hidden rounded-md bg-white sm:aspect-square">

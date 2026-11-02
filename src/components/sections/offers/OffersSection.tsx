@@ -114,15 +114,18 @@ function PackCard({ pack, delay }: { pack: Pack; delay: number }) {
       data-anim="pop"
       data-delay={String(delay)}
       className={cn(
-        'group/pack relative flex w-full flex-col overflow-hidden rounded-xl border bg-white sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%_-_0.84rem)]',
+        'group/pack relative flex w-full flex-col rounded-xl border bg-white sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%_-_0.84rem)]',
         'transition-[translate,scale,box-shadow,border-color] duration-250 ease-smooth will-change-transform hover:-translate-y-1.5',
         isPopular
-          ? 'border-2 border-urgent-600 shadow-[0_24px_50px_-30px_rgb(216_30_39/0.55)] hover:shadow-[0_34px_60px_-28px_rgb(216_30_39/0.6)]'
+          ? 'border-2 border-urgent-600 shadow-[0_24px_50px_-30px_rgb(6_135_74/0.55)] hover:shadow-[0_34px_60px_-28px_rgb(6_135_74/0.6)]'
           : 'border-navy-100 hover:border-navy-300 hover:shadow-[0_30px_55px_-32px_rgb(7_18_36/0.5)]',
       )}
     >
+      {/* À cheval sur le bord du haut de la carte, centré : la carte ne
+          coupe donc plus ce qui dépasse, c'est la case image qui arrondit ses
+          propres coins. */}
       {isPopular && (
-        <span className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-urgent-600 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white uppercase">
+        <span className="absolute -top-3 left-1/2 z-10 inline-flex -translate-x-1/2 whitespace-nowrap shadow-[0_6px_14px_-6px_rgb(6_135_74/0.6)] items-center gap-1 rounded-full bg-urgent-600 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white uppercase">
           <Star size={11} weight="fill" aria-hidden="true" />
           {locale === 'en' ? 'Most popular' : 'Le plus choisi'}
         </span>
@@ -131,7 +134,7 @@ function PackCard({ pack, delay }: { pack: Pack; delay: number }) {
       {/* Fond BLANC : les photos produit sont détourées sur blanc, un gris
           derrière elles se verrait comme un rectangle. L'appareil occupe toute
           la case, c'est lui qu'on vient regarder. */}
-      <div className="relative h-44 shrink-0 overflow-hidden bg-white sm:h-48">
+      <div className="relative h-44 shrink-0 overflow-hidden rounded-t-[inherit] bg-white sm:h-48">
         <PackImage
           pack={pack}
           className="absolute inset-0 size-full object-contain p-3 transition-transform duration-400 ease-smooth group-hover/pack:scale-105"
