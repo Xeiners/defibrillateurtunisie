@@ -36,6 +36,8 @@ export type Contact = {
   email: string
   /** Vide tant que le client n'a pas fourni le numéro : le bloc ne s'affiche pas. */
   phone: string
+  /** Second numéro, affiché dans le pied de page ; vide : la ligne disparaît. */
+  phoneAlt: string
   city: string
 }
 
@@ -43,6 +45,7 @@ export const contact: Contact = {
   // TODO client : confirmer le domaine réel.
   email: 'contact@defib.tn',
   phone: '53 629 252',
+  phoneAlt: '31 119 719',
   city: 'Tunis, Tunisie',
 }
 
@@ -50,7 +53,8 @@ export const contact: Contact = {
  * Lien d'appel : le numéro s'affiche au format local, mais le lien porte
  * l'indicatif +216 pour fonctionner aussi depuis un téléphone étranger.
  */
-export const phoneHref = `tel:+216${contact.phone.replace(/\s/g, '')}`
+export const telHref = (phone: string) => `tel:+216${phone.replace(/\s/g, '')}`
+export const phoneHref = telHref(contact.phone)
 
 export type SocialLink = { id: string; label: string; href: string }
 

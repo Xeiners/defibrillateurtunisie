@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, CaretRight, EnvelopeSimple } from '@phosphor-icons/react'
+import { ArrowRight, ArrowsInSimple, ArrowsOutSimple, CaretRight, EnvelopeSimple } from '@phosphor-icons/react'
 import { FaqItem } from '@/components/sections/faq/FaqSection'
 import { Button } from '@/components/ui/Button'
 import { SplitWords } from '@/components/ui/SplitWords'
@@ -16,10 +16,31 @@ import { useLocale } from '@/i18n/LocaleProvider'
  * lieu de dérouler trente réponses.
  *
  * Une seule réponse ouverte à la fois sur TOUTE la page, comme sur l'accueil.
+ * Exception : « Tout ouvrir », en tête de chaque thème, déplie toutes ses
+ * réponses d'un coup (pratique pour une capture) ; ouvrir ensuite une autre
+ * question revient au fonctionnement normal.
  */
 export function FaqPage() {
   const { locale, t } = useLocale()
-  const [openId, setOpenId] = useState<string | null>(faqCategories[0].entries[0].id)
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set([faqCategories[0].entries[0].id]))
+
+  const toggle = (id: string) =>
+    setOpenIds((current) => {
+      if (!current.has(id)) return new Set([id])
+      const next = new Set(current)
+      next.delete(id)
+      return next
+    })
+
+  const toggleCategory = (ids: string[], isAllOpen: boolean) =>
+    setOpenIds((current) => {
+      const next = new Set(current)
+      for (const id of ids) {
+        if (isAllOpen) next.delete(id)
+        else next.add(id)
+      }
+      return next
+    })
   const questionCount = faqCategories.reduce((total, category) => total + category.entries.length, 0)
 
   return (
@@ -115,19 +136,38 @@ export function FaqPage() {
         </aside>
 
         <div className="flex flex-col gap-6 sm:gap-8">
-          {faqCategories.map((category, index) => (
+          {faqCategories.map((category, index) => {
+            const ids = category.entries.map((entry) => entry.id)
+            const isAllOpen = ids.every((id) => openIds.has(id))
+            return (
             <section
               key={category.id}
               id={category.id}
               aria-labelledby={`theme-${category.id}`}
               className="rounded-xl border border-navy-100 bg-white px-5 pt-6 pb-2 shadow-[0_18px_40px_-28px_rgb(7_18_36/0.35)] sm:px-8 sm:pt-8"
             >
-              <p
-                aria-hidden="true"
-                className="text-[12px] font-bold tracking-[0.12em] text-urgent-600 tabular-nums uppercase"
-              >
-                {String(index + 1).padStart(2, '0')}
-              </p>
+              <div className="flex items-center justify-between gap-3">
+                <p
+                  aria-hidden="true"
+                  className="text-[12px] font-bold tracking-[0.12em] text-urgent-600 tabular-nums uppercase"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(ids, isAllOpen)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 px-3 py-1 text-[12.5px] font-semibold text-navy-600 transition-colors hover:border-urgent-600 hover:text-urgent-700"
+                >
+                  {isAllOpen ? (
+                    <ArrowsInSimple size={13} weight="bold" aria-hidden="true" />
+                  ) : (
+                    <ArrowsOutSimple size={13} weight="bold" aria-hidden="true" />
+                  )}
+                  {isAllOpen
+                    ? locale === 'en' ? 'Collapse all' : 'Tout fermer'
+                    : locale === 'en' ? 'Expand all' : 'Tout ouvrir'}
+                </button>
+              </div>
               <h2
                 id={`theme-${category.id}`}
                 data-anim="up"
@@ -145,13 +185,14 @@ export function FaqPage() {
                     key={entry.id}
                     entry={entry}
                     size="lg"
-                    isOpen={openId === entry.id}
-                    onToggle={() => setOpenId((current) => (current === entry.id ? null : entry.id))}
+                    isOpen={openIds.has(entry.id)}
+                    onToggle={() => toggle(entry.id)}
                   />
                 ))}
               </div>
             </section>
-          ))}
+            )
+          })}
 
           {/* Sous `lg`, l'encart de contact n'est plus collé à gauche : il clôt la liste. */}
           <a

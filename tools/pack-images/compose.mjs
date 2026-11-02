@@ -4,9 +4,10 @@
 import fs from 'node:fs'
 const DL = '../dl/'
 const ITEMS = {
-  cabinet: { src: DL + 'aivia-fr2482.jpg', w: 1200, box: [224, 122, 926, 990] },
+  cabinet: { src: DL + 'aivia-in-droite.png', w: 1200, box: [196, 142, 914, 1038] },
   signs: { src: 'signs.png', w: 1880, box: [32, 48, 1838, 876] },
-  kit: { src: DL + 'kit.jpg', w: 1200, box: [178, 454, 986, 796], key: true },
+  // Le kit réellement fourni ; détouré (fond transparent) depuis la photo du client.
+  kit: { src: DL + 'kit-fourni.png', w: 609, box: [20, 0, 596, 572] },
   essentiel: { src: DL + 'mindray1.png', w: 1000, box: [142, 86, 856, 958] },
   premium: { src: DL + 'g5-front.jpg', w: 1392, box: [284, 206, 1128, 1300], key: true },
   confort: { src: DL + 'zoll-off-front.jpg', w: 2848, box: [416, 320, 2488, 2780], key: true },
@@ -28,21 +29,22 @@ const BADGE = `<div style="position:absolute;right:44px;top:40px;display:flex;al
 </div>`
 
 for (const pack of ['essentiel', 'confort', 'premium']) {
-  // L'appareil, centré sur x = 712, posé sur le sol (bas à 762).
+  // L'appareil, centré sur x = 245, posé sur le sol (bas à 762), devant le
+  // flanc de l'armoire : sa face, tournée vers la droite, reste visible.
   const device = ITEMS[pack]
-  const deviceLeft = Math.round(712 - widthAt(device, 500) / 2)
+  const deviceLeft = Math.round(245 - widthAt(device, 500) / 2)
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Jakarta'; src: url('file:///C:/Users/xeine/Desktop/Just/REACT/CardioLife/defibrillateurtunisie/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
 html,body{margin:0;width:1600px;height:800px;background:#fff;overflow:hidden}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="key" color-interpolation-filters="sRGB">
   <!-- Le blanc du fond devient transparent, l'objet reste opaque. -->
   <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -12 -12 -12 0 36"/></filter></svg>
-${shadow(480, 738, 470)}
-${shadow(1010, 708, 500)}
-${crop(ITEMS.cabinet, 40, 50, 710)}
+${shadow(20, 738, 450)}
+${shadow(1110, 748, 320)}
+${crop(ITEMS.cabinet, 330, 50, 710)}
 ${crop(device, deviceLeft, 262, 500)}
 ${crop(ITEMS.signs, 962, 172, 280)}
-${crop(ITEMS.kit, 998, 506, 228)}
+${crop(ITEMS.kit, 1112, 466, 310)}
 ${BADGE}
 </body></html>`
   fs.writeFileSync(`${pack}.html`, html)
