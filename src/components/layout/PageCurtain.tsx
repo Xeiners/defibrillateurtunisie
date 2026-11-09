@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/animations/usePrefersReducedMotion'
 import { playSiteIntro, registerCurtain } from '@/lib/page-transition'
-import { site } from '@/data/site'
 
 /**
  * Le volet blanc : celui qui ouvre le site, puis celui qui couvre les
@@ -52,17 +51,12 @@ export function PageCurtain() {
     <div ref={panelRef} aria-hidden="true" className="page-curtain">
       <div ref={markRef} className="flex flex-col items-center">
         <img
-          src="/favicon.svg"
+          src="/logo-defibrillateur-tn.svg"
           alt=""
-          width={72}
-          height={72}
-          className="size-14 sm:size-16"
+          width={103}
+          height={22}
+          className="h-11 w-auto sm:h-13"
         />
-
-        <span className="mt-3 flex items-baseline text-[17px] leading-none font-bold tracking-[-0.02em] text-navy-950 sm:text-[19px]">
-          {site.wordmark.lead}
-          <span className="text-urgent-600">{site.wordmark.trail}</span>
-        </span>
 
         {/* La trace pâle reste visible comme ligne isoélectrique. La trace
             rouge se dessine par-dessus au rythme du chargement réel. */}

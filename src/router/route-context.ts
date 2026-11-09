@@ -5,6 +5,7 @@ export const ROUTES = {
   home: '/',
   quote: '/devis',
   faq: '/faq',
+  model: '/modele-3d',
 } as const
 
 export type RouteValue = {

@@ -11,6 +11,7 @@ import { LawNotice } from '@/components/sections/law/LawNotice'
 import { HomePage } from '@/pages/HomePage'
 import { QuotePage } from '@/pages/QuotePage'
 import { FaqPage } from '@/pages/FaqPage'
+import { ModelViewerPage } from '@/pages/ModelViewerPage'
 
 /**
  * Trois pages : l'accueil, le devis et la FAQ.
@@ -46,6 +47,16 @@ function Shell() {
   useScrollEffects(rootRef, path)
 
   const isQuotePage = path === ROUTES.quote
+  const isModelPage = path === ROUTES.model
+
+  if (isModelPage) {
+    return (
+      <div ref={rootRef}>
+        <ModelViewerPage />
+        <PageCurtain />
+      </div>
+    )
+  }
 
   return (
     <div ref={rootRef}>

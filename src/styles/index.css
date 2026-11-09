@@ -54,10 +54,17 @@
   --color-urgent-900: #0a4628;
 
   /* ---- Rouge alerte : l'ancien rouge principal, gardé pour ce qui dit le
-         danger (les chiffres de l'arrêt cardiaque). ----------------------- */
+         danger (les chiffres de l'arrêt cardiaque) et le bandeau d'actualités. */
+  --color-alert-50: #fff1f1;
+  --color-alert-100: #ffe0e0;
+  --color-alert-200: #ffc6c6;
+  --color-alert-300: #ff9b9b;
   --color-alert-400: #ff5f5f;
   --color-alert-500: #f5343a;
   --color-alert-600: #d81e27;
+  --color-alert-700: #b3161e;
+  --color-alert-800: #93171d;
+  --color-alert-900: #7a191e;
 
   /* ---- Vert DAE : coches, éléments inclus, disponibilité. --------------- */
   --color-aed-50: #ebfbf2;

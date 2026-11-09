@@ -156,6 +156,15 @@ export const healthPost = {
   href: 'https://www.facebook.com/santetunisie.rns.tn/posts/pfbid02DnXQd1VuxLVBgfyRf2Xu6Wfdn8RjvDwpDELaKqKCmZYY4VBmFpk6USGazGCXhj9Ll',
 } as const
 
+/**
+ * Vidéo témoignage de sauvetage réel (Brut / YouTube Shorts), troisième
+ * actualité du bandeau de prévention en bas d'écran.
+ */
+export const rescueVideo = {
+  source: 'Brut',
+  href: 'https://youtube.com/shorts/8ncvN-HTd0E?si=OVPFvLoVm-5CsXlo',
+} as const
+
 export type Stat = {
   id: string
   prefix?: string

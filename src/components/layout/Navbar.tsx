@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { List, Phone, Translate, X } from '@phosphor-icons/react'
 import { primaryNav } from '@/data/navigation'
-import { actions, contact, phoneHref } from '@/data/site'
+import { actions, contact, formatPhone, phoneHref } from '@/data/site'
 import { Logo } from '@/components/ui/Logo'
 import { Button } from '@/components/ui/Button'
 import { gsap } from '@/animations/gsap'
@@ -122,11 +122,11 @@ export function Navbar() {
               clic. En mobile, la place manque : il se réduit au combiné. */}
           <a
             href={phoneHref}
-            aria-label={`${locale === 'en' ? 'Contact us:' : 'Contactez-nous :'} ${contact.phone}`}
+            aria-label={`${locale === 'en' ? 'Contact us:' : 'Contactez-nous :'} ${formatPhone(contact.phone)}`}
             className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-urgent-50 px-2.5 text-[14px] font-bold whitespace-nowrap text-urgent-700 tabular-nums transition-colors hover:bg-urgent-600 hover:text-white sm:px-3.5"
           >
             <Phone size={16} weight="fill" aria-hidden="true" />
-            <span className="hidden sm:inline">{contact.phone}</span>
+            <span className="hidden sm:inline">{formatPhone(contact.phone)}</span>
           </a>
 
           <button

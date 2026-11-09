@@ -50,9 +50,11 @@ export const contact: Contact = {
 }
 
 /**
- * Lien d'appel : le numéro s'affiche au format local, mais le lien porte
- * l'indicatif +216 pour fonctionner aussi depuis un téléphone étranger.
+ * Les numéros sont saisis au format local ; l'affichage et le lien d'appel
+ * ajoutent l'indicatif de la Tunisie, +216, pour qu'ils fonctionnent aussi
+ * depuis un téléphone étranger.
  */
+export const formatPhone = (phone: string) => `+216 ${phone}`
 export const telHref = (phone: string) => `tel:+216${phone.replace(/\s/g, '')}`
 export const phoneHref = telHref(contact.phone)
 
@@ -63,8 +65,11 @@ export const socialLinks: SocialLink[] = [
   { id: 'facebook', label: 'Facebook', href: '' },
 ]
 
+export type CabinetModelVariant = 'bag' | 'bare'
+
 /** Armoire murale en 3D, présentée dans la section des packs. */
 export const cabinetModel = {
   src: '/aed-wall-cabinet.glb',
+  bareSrc: '/aed-wall-cabinet-sans-housse.glb',
   alt: 'Armoire murale Defibrillateur.TN avec son défibrillateur, manipulable en trois dimensions',
 } as const

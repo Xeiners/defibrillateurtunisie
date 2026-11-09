@@ -29,11 +29,14 @@ export function Logo({ tone = 'light', size = 'md', className }: LogoProps) {
         alt=""
         aria-hidden="true"
         width={103}
-        height={19}
-        // Le logo est très allongé (5,4:1) : sa hauteur suffit à fixer sa
-        // largeur. En mobile, 28 px de haut en font déjà 150 de large, la place
+        height={22}
+        // Le logo est très allongé (4,7:1) : sa hauteur suffit à fixer sa
+        // largeur. La mention « Service de location » ajoute une ligne sous le
+        // nom : les hauteurs sont relevées d'autant pour que le nom garde sa
+        // taille. En mobile, 36 px de haut en font 170 de large, la place
         // laissée par le téléphone, la langue et le menu.
-        className={cn('w-auto shrink-0', size === 'lg' ? 'h-7 sm:h-8 lg:h-9' : 'h-8 sm:h-9')}
-      />    </a>
+        className={cn('w-auto shrink-0', size === 'lg' ? 'h-9 sm:h-11 lg:h-12' : 'h-9 sm:h-10')}
+      />
+    </a>
   )
 }

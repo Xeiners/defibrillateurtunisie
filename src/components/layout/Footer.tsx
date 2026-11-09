@@ -10,7 +10,7 @@ import { Logo } from '@/components/ui/Logo'
 import { SplitWords } from '@/components/ui/SplitWords'
 import { legalLinks, primaryNav } from '@/data/navigation'
 import { CURRENCY, HEADLINE_PRICE } from '@/data/pricing'
-import { actions, contact, phoneHref, telHref, site, socialLinks, studio } from '@/data/site'
+import { actions, contact, formatPhone, phoneHref, telHref, site, socialLinks, studio } from '@/data/site'
 import { useLocale } from '@/i18n/LocaleProvider'
 
 const SOCIAL_ICONS = {
@@ -65,7 +65,7 @@ export function Footer() {
             </Button>
             {contact.phone !== '' && (
               <Button href={phoneHref} variant="ghost">
-                {contact.phone}
+                {formatPhone(contact.phone)}
               </Button>
             )}
           </div>
@@ -134,7 +134,7 @@ export function Footer() {
                     className="flex items-center gap-2.5 transition-colors hover:text-white"
                   >
                     <Phone size={16} aria-hidden="true" className="shrink-0" />
-                    {contact.phone}
+                    {formatPhone(contact.phone)}
                   </a>
                 </li>
               )}
@@ -145,7 +145,7 @@ export function Footer() {
                     className="flex items-center gap-2.5 transition-colors hover:text-white"
                   >
                     <Phone size={16} aria-hidden="true" className="shrink-0" />
-                    {contact.phoneAlt}
+                    {formatPhone(contact.phoneAlt)}
                   </a>
                 </li>
               )}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, CaretRight, Megaphone, Scales, X } from '@phosphor-icons/react'
+import { ArrowUpRight, CaretRight, Megaphone, PlayCircle, Scales, X } from '@phosphor-icons/react'
 import { TunisiaFlag } from '@/components/ui/TunisiaFlag'
-import { healthPost, lawNews } from '@/data/landing'
+import { healthPost, lawNews, rescueVideo } from '@/data/landing'
 import { actions } from '@/data/site'
 import { cn } from '@/lib/cn'
 import { useLocale } from '@/i18n/LocaleProvider'
@@ -12,7 +12,7 @@ const REVEAL_DELAY = 400
 /** Temps de lecture d'une actualité avant de passer à la suivante. */
 const ROTATE_EVERY = 8000
 
-const SLIDE_COUNT = 2
+const SLIDE_COUNT = 3
 
 /**
  * Les actualités, en notification collée au bas de l'écran.
@@ -82,7 +82,7 @@ export function LawNotice() {
       data-open={isVisible}
       onPointerEnter={() => setIsHeld(true)}
       onPointerLeave={() => setIsHeld(false)}
-      className="fixed inset-x-0 bottom-0 z-40 translate-y-full bg-urgent-600 text-white shadow-[0_-8px_30px_-12px_rgb(7_18_36/0.5)] transition-transform duration-500 ease-smooth data-[open=true]:translate-y-0"
+      className="fixed inset-x-0 bottom-0 z-40 translate-y-full bg-alert-600 text-white shadow-[0_-8px_30px_-12px_rgb(7_18_36/0.5)] transition-transform duration-500 ease-smooth data-[open=true]:translate-y-0"
     >
       <div className="mx-auto flex max-w-7xl items-center gap-3 py-2.5 pr-14 pl-3 sm:gap-4 sm:py-3 sm:pr-16 sm:pl-6">
         {/* Les deux actualités occupent la même case : la bande garde la
@@ -93,7 +93,7 @@ export function LawNotice() {
               <Scales size={20} weight="duotone" aria-hidden="true" />
             </SlideIcon>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-urgent-100 uppercase">
+              <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-alert-100 uppercase">
                 <TunisiaFlag className="h-3 w-auto" />
                 {locale === 'en' ? 'Tunisia' : 'Tunisie'} · {locale === 'en' ? '4 July 2026' : lawNews.date}
               </p>
@@ -101,14 +101,14 @@ export function LawNotice() {
                 <strong className="font-semibold">
                   {locale === 'en' ? 'The Ministry of Health is preparing draft legislation' : 'Le ministère de la Santé prépare un projet de loi'}
                 </strong>{' '}
-                <span className="text-urgent-50">
+                <span className="text-alert-50">
                   {locale === 'en' ? 'to install defibrillators in public places.' : 'pour installer des défibrillateurs dans les lieux publics.'}
                 </span>{' '}
                 <a
                   href={lawNews.source.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-0.5 whitespace-nowrap text-urgent-100 underline underline-offset-2 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-0.5 whitespace-nowrap text-alert-100 underline underline-offset-2 transition-colors hover:text-white"
                 >
                   {lawNews.source.label}
                   <ArrowUpRight size={11} aria-hidden="true" />
@@ -125,7 +125,7 @@ export function LawNotice() {
               <Megaphone size={20} weight="duotone" aria-hidden="true" />
             </SlideIcon>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-urgent-100 uppercase">
+              <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-alert-100 uppercase">
                 <TunisiaFlag className="h-3 w-auto" />
                 {locale === 'en' ? 'Ministry of Health' : healthPost.source} · {locale === 'en' ? 'Awareness' : 'Sensibilisation'}
               </p>
@@ -137,7 +137,7 @@ export function LawNotice() {
                   href={healthPost.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-0.5 whitespace-nowrap text-urgent-100 underline underline-offset-2 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-0.5 whitespace-nowrap text-alert-100 underline underline-offset-2 transition-colors hover:text-white"
                 >
                   {locale === 'en' ? 'Read the post' : 'Lire la publication'}
                   <ArrowUpRight size={11} aria-hidden="true" />
@@ -146,6 +146,41 @@ export function LawNotice() {
             </div>
             <a href={healthPost.href} target="_blank" rel="noreferrer noopener" className={CTA_CLASS}>
               {locale === 'en' ? 'View' : 'Voir'}
+            </a>
+          </Slide>
+
+          <Slide isActive={active === 2}>
+            <SlideIcon>
+              <PlayCircle size={20} weight="duotone" aria-hidden="true" />
+            </SlideIcon>
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-alert-100 uppercase">
+                {rescueVideo.source} · {locale === 'en' ? 'Prevention & Rescue' : 'Prévention & Témoignage'}
+              </p>
+              <p className="mt-0.5 text-[13px] leading-snug sm:text-[14px]">
+                <strong className="font-semibold">
+                  {locale === 'en'
+                    ? 'Cardiac arrest: Hamza saves Yann’s life'
+                    : 'Arrêt cardiaque : Hamza sauve la vie de Yann'}
+                </strong>{' '}
+                <span className="text-alert-50">
+                  {locale === 'en'
+                    ? 'thanks to immediate life-saving actions.'
+                    : 'grâce aux gestes de premiers secours.'}
+                </span>{' '}
+                <a
+                  href={rescueVideo.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-0.5 whitespace-nowrap text-alert-100 underline underline-offset-2 transition-colors hover:text-white"
+                >
+                  {locale === 'en' ? 'Watch the video' : 'Voir la vidéo'}
+                  <ArrowUpRight size={11} aria-hidden="true" />
+                </a>
+              </p>
+            </div>
+            <a href={rescueVideo.href} target="_blank" rel="noreferrer noopener" className={CTA_CLASS}>
+              {locale === 'en' ? 'Watch' : 'Regarder'}
             </a>
           </Slide>
         </div>
@@ -183,7 +218,7 @@ export function LawNotice() {
           type="button"
           onClick={() => setIsDismissed(true)}
           aria-label={locale === 'en' ? 'Close this news bar' : 'Fermer les actualités'}
-          className="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-md sm:right-4 text-urgent-100 transition-colors hover:bg-white/15 hover:text-white"
+          className="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-md sm:right-4 text-alert-100 transition-colors hover:bg-white/15 hover:text-white"
         >
           <X size={16} weight="bold" />
         </button>
@@ -193,7 +228,7 @@ export function LawNotice() {
 }
 
 const CTA_CLASS =
-  'hidden h-9 shrink-0 items-center rounded-md bg-white px-4 text-[13px] font-semibold text-urgent-700 transition-colors hover:bg-urgent-50 sm:inline-flex'
+  'hidden h-9 shrink-0 items-center rounded-md bg-white px-4 text-[13px] font-semibold text-alert-700 transition-colors hover:bg-alert-50 sm:inline-flex'
 
 function Slide({ isActive, children }: { isActive: boolean; children: ReactNode }) {
   return (
