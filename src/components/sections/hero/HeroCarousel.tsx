@@ -215,7 +215,7 @@ export function HeroCarousel() {
           vers le bas en changeant de forme, loin du titre. */}
       <div
         data-anim="pop"
-        className="sticker-slap absolute top-1 right-2 z-10 origin-top-right scale-[0.7] sm:top-3 sm:right-4 sm:scale-[0.85] lg:top-10 lg:right-auto lg:-left-24 lg:origin-top-left"
+        className="sticker-slap absolute top-1 right-2 z-10 origin-top-right scale-[0.7] sm:top-3 sm:right-4 sm:scale-[0.85] lg:top-10 lg:right-auto lg:-left-32 lg:origin-top-left"
       >
         <MorphingAedSign isMorphing={isWide} />
       </div>
@@ -226,7 +226,7 @@ export function HeroCarousel() {
           du lien de la photo, sinon on ne pourrait pas la faire tourner. */}
       {/* Le cadre du modèle est plus large que l'armoire : décalé vers la
           gauche pour que l'armoire tombe à l'aplomb du panneau DAE. */}
-      <div className="absolute -bottom-2 -left-45 z-10 hidden w-64 lg:block xl:-left-42 xl:w-72">
+      <div className="absolute -bottom-2 -left-53 z-10 hidden w-64 lg:block xl:-left-50 xl:w-72">
         <CabinetModel className="h-60 xl:h-64" />
       </div>
     </div>
