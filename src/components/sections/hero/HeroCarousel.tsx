@@ -37,13 +37,26 @@ const FADE_CLASS =
 export function HeroCarousel() {
   const { locale, t } = useLocale()
   const prefersReducedMotion = usePrefersReducedMotion()
-  const [slideState, setSlideState] = useState({ active: 0, previous: null as number | null })
+  const [slideState, setSlideState] = useState({
+    active: 0,
+    previous: null as number | null,
+    direction: 1 as 1 | -1,
+  })
   const [isPaused, setIsPaused] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
   const [progress, setProgress] = useState(0)
   const remainingRef = useRef(SLIDE_DURATION)
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null)
+  const suppressClickUntilRef = useRef(0)
 
-  const { active, previous } = slideState
+  const { active, previous, direction } = slideState
   const total = heroSlides.length
+  const advanceBy = (step: number) =>
+    setSlideState((current) => ({
+      active: (current.active + step + total) % total,
+      previous: current.active,
+      direction: step > 0 ? 1 : -1,
+    }))
 
   useEffect(() => {
     remainingRef.current = SLIDE_DURATION
@@ -59,6 +72,7 @@ export function HeroCarousel() {
       setSlideState((current) => ({
         active: (current.active + 1) % total,
         previous: current.active,
+        direction: 1,
       }))
     }, duration)
     const interval = window.setInterval(() => {
@@ -89,7 +103,40 @@ export function HeroCarousel() {
     <div
       onPointerEnter={() => setIsPaused(true)}
       onPointerLeave={() => setIsPaused(false)}
-      className="relative -mx-4 h-[420px] sm:-mx-6 sm:h-[500px] md:h-[540px] lg:mx-0 lg:h-full lg:min-h-[580px]"
+      onPointerDown={(event) => {
+        if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return
+        if (event.pointerType === 'mouse') event.preventDefault()
+        dragStartRef.current = { x: event.clientX, y: event.clientY }
+        setIsDragging(true)
+      }}
+      onPointerUp={(event) => {
+        const start = dragStartRef.current
+        dragStartRef.current = null
+        setIsDragging(false)
+        if (!start) return
+        const deltaX = event.clientX - start.x
+        const deltaY = event.clientY - start.y
+        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return
+        event.preventDefault()
+        suppressClickUntilRef.current = Date.now() + 500
+        remainingRef.current = SLIDE_DURATION
+        setProgress(0)
+        advanceBy(deltaX < 0 ? 1 : -1)
+      }}
+      onPointerCancel={() => {
+        dragStartRef.current = null
+        setIsDragging(false)
+      }}
+      onClickCapture={(event) => {
+        if (Date.now() > suppressClickUntilRef.current) return
+        event.preventDefault()
+        event.stopPropagation()
+        suppressClickUntilRef.current = 0
+      }}
+      className={cn(
+        'relative -mx-4 h-[420px] touch-pan-y select-none sm:-mx-6 sm:h-[500px] md:h-[540px] lg:mx-0 lg:h-full lg:min-h-[580px]',
+        isDragging ? 'cursor-grabbing' : 'cursor-grab',
+      )}
     >
       <div
         role="region"
@@ -104,7 +151,11 @@ export function HeroCarousel() {
               key={slide.id}
               aria-hidden={!isActive}
               style={{
-                transform: isActive ? 'translateX(0)' : index === previous ? 'translateX(-100%)' : 'translateX(100%)',
+                transform: isActive
+                  ? 'translateX(0)'
+                  : index === previous
+                    ? `translateX(${direction === 1 ? '-100%' : '100%'})`
+                    : `translateX(${direction === 1 ? '100%' : '-100%'})`,
               }}
               className={cn(
                 'absolute inset-0 m-0',
@@ -114,6 +165,8 @@ export function HeroCarousel() {
               <img
                 src={slide.src}
                 alt={t(slide.alt)}
+                draggable={false}
+                onDragStart={(event) => event.preventDefault()}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 fetchPriority={index === 0 ? 'high' : 'auto'}
                 decoding="async"
@@ -143,6 +196,7 @@ export function HeroCarousel() {
             inert={!isActive}
             className={cn(
               'group absolute inset-0 transition-opacity duration-700 ease-smooth focus-visible:outline-none',
+              isDragging ? 'cursor-grabbing' : 'cursor-grab',
               isActive ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
@@ -182,7 +236,11 @@ export function HeroCarousel() {
               style={{ transform: 'none', rotate: '0deg' }}
               onClick={() => {
                 if (isActive) return
-                setSlideState((current) => ({ active: index, previous: current.active }))
+                setSlideState((current) => ({
+                  active: index,
+                  previous: current.active,
+                  direction: index > current.active ? 1 : -1,
+                }))
               }}
               className="group flex h-4 w-10 shrink-0 items-center sm:w-14 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-navy-950"
             >

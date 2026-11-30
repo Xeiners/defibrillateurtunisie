@@ -33,6 +33,7 @@ export function BrandsBand() {
     direction: 'left',
     speed: 26,
     itemCount: brands.length * copies,
+    draggable: true,
   })
 
   return (
@@ -51,7 +52,10 @@ export function BrandsBand() {
 
       <div
         ref={viewportRef}
-        className={cn('mt-3 py-2 sm:mt-4', !prefersReducedMotion && 'overflow-hidden')}
+        className={cn(
+          'mt-3 py-2 touch-pan-y select-none sm:mt-4',
+          !prefersReducedMotion && 'overflow-hidden cursor-grab data-[dragging=true]:cursor-grabbing',
+        )}
         style={
           prefersReducedMotion
             ? undefined
@@ -79,6 +83,7 @@ export function BrandsBand() {
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  draggable={false}
                   decoding="async"
                   className="max-h-14 w-auto max-w-full object-contain transition-transform duration-300 hover:scale-105"
                 />
