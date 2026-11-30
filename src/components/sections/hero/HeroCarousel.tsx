@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { CaretRight } from '@phosphor-icons/react'
+import { useEffect, useRef, useState } from 'react'
+import { Heartbeat } from '@phosphor-icons/react'
 import { CabinetModel } from '@/components/ui/CabinetModel'
 import { MorphingAedSign } from '@/components/ui/MorphingAedSign'
 import { usePrefersReducedMotion } from '@/animations/usePrefersReducedMotion'
@@ -37,20 +37,47 @@ const FADE_CLASS =
 export function HeroCarousel() {
   const { locale, t } = useLocale()
   const prefersReducedMotion = usePrefersReducedMotion()
-  const [active, setActive] = useState(0)
+  const [slideState, setSlideState] = useState({ active: 0, previous: null as number | null })
   const [isPaused, setIsPaused] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const remainingRef = useRef(SLIDE_DURATION)
 
+  const { active, previous } = slideState
   const total = heroSlides.length
-  const next = () => setActive((current) => (current + 1) % total)
+  const next = () =>
+    setSlideState((current) => ({
+      active: (current.active + 1) % total,
+      previous: current.active,
+    }))
 
-  // `active` en dépendance : un clic sur la flèche relance le décompte.
+  useEffect(() => {
+    remainingRef.current = SLIDE_DURATION
+    setProgress(0)
+  }, [active])
+
+  // La barre suit le temps restant et conserve sa progression au survol.
   useEffect(() => {
     if (isPaused) return
-    const timer = window.setTimeout(
-      () => setActive((current) => (current + 1) % total),
-      SLIDE_DURATION,
-    )
-    return () => window.clearTimeout(timer)
+    const duration = remainingRef.current
+    const startedAt = performance.now()
+    const timer = window.setTimeout(() => {
+      setSlideState((current) => ({
+        active: (current.active + 1) % total,
+        previous: current.active,
+      }))
+    }, duration)
+    const interval = window.setInterval(() => {
+      const elapsed = performance.now() - startedAt
+      setProgress(Math.min(1, (SLIDE_DURATION - duration + elapsed) / SLIDE_DURATION))
+    }, 50)
+
+    return () => {
+      window.clearTimeout(timer)
+      window.clearInterval(interval)
+      const elapsed = performance.now() - startedAt
+      remainingRef.current = Math.max(0, duration - elapsed)
+      setProgress(1 - remainingRef.current / SLIDE_DURATION)
+    }
   }, [isPaused, active, total])
 
   // Le panneau ne change de forme qu'en grand écran : plus bas, le titre de la
@@ -81,13 +108,14 @@ export function HeroCarousel() {
             <figure
               key={slide.id}
               aria-hidden={!isActive}
+              style={{
+                transform: isActive ? 'translateX(0)' : index === previous ? 'translateX(-100%)' : 'translateX(100%)',
+              }}
               className={cn(
-                'absolute inset-0 m-0 transition-opacity duration-1000 ease-smooth',
-                isActive ? 'opacity-100' : 'opacity-0',
+                'absolute inset-0 m-0',
+                !prefersReducedMotion && (isActive || index === previous) && 'transition-transform duration-700 ease-smooth',
               )}
             >
-              {/* Zoom lent sur la photo active : il dure plus longtemps que la
-                  photo, si bien qu'elle bouge encore quand la suivante arrive. */}
               <img
                 src={slide.src}
                 alt={t(slide.alt)}
@@ -98,27 +126,14 @@ export function HeroCarousel() {
                 className={cn(
                   'size-full',
                   slide.fit === 'contain'
-                    ? 'bg-white object-contain pl-8 sm:pl-12 lg:pl-16'
+                    ? 'bg-white object-contain lg:pl-16'
                     : 'object-cover',
-                  !prefersReducedMotion && 'transition-transform duration-[7000ms] ease-out',
-                  isActive || prefersReducedMotion ? 'scale-100' : 'scale-[1.08]',
                 )}
               />
             </figure>
           )
         })}
 
-        {/* Voiles : un dégradé bas sur toute la largeur, renforcé derrière le
-            titre (en bas à gauche en mobile, en bas à droite en grand écran),
-            pour que le texte reste lisible quelle que soit la photo. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-navy-950/55 via-navy-950/20 to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_0%_100%,rgb(7_18_36/0.3),transparent_70%)] lg:bg-[radial-gradient(ellipse_42%_38%_at_100%_100%,rgb(7_18_36/0.3),transparent_75%)]"
-        />
       </div>
 
       {/* Toute la photo est un lien vers la partie du site qui en parle. Le
@@ -136,27 +151,62 @@ export function HeroCarousel() {
               isActive ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
-            <span className="absolute inset-x-4 bottom-28 pr-14 sm:inset-x-6 sm:bottom-40 sm:max-w-md sm:pr-0 lg:inset-x-8 lg:bottom-10 lg:max-w-none lg:text-right [text-shadow:0_1px_8px_rgb(7_18_36/0.35)]">
-              <span className="block text-[clamp(1.5rem,2.5vw,2.125rem)] leading-none font-bold tracking-tight text-white">
-                {t(slide.title)}
-              </span>
-              <span className="mt-1.5 block text-[13px] leading-snug font-medium text-white sm:text-[14px] lg:whitespace-nowrap">
-                {t(slide.caption)}
+            <span className="absolute inset-x-4 bottom-28 pr-14 sm:inset-x-6 sm:bottom-40 sm:max-w-md sm:pr-0 lg:inset-x-8 lg:bottom-10 lg:max-w-none lg:text-right">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-lg border-[3px] border-white bg-[#07994f] px-2.5 py-2 text-left text-white shadow-[0_8px_22px_-10px_rgb(7_18_36/0.5)] sm:gap-3 sm:px-3 sm:py-2.5">
+                <span className="grid size-10 shrink-0 place-items-center border-r-2 border-white/90 pr-2 sm:size-12 sm:pr-2.5">
+                  <Heartbeat size={27} weight="fill" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[15px] leading-tight font-extrabold uppercase tracking-wide sm:text-[18px]">
+                    {t(slide.title)}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-snug font-semibold sm:text-[13px] lg:whitespace-nowrap">
+                    {t(slide.caption)}
+                  </span>
+                </span>
               </span>
             </span>
           </a>
         )
       })}
 
-      {/* Seule commande : la flèche « suivante », au milieu du bord droit. */}
-      <button
-        type="button"
-        onClick={next}
-        aria-label={locale === 'en' ? 'Next photo' : 'Photo suivante'}
-        className="absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-navy-950/35 text-white ring-1 ring-white/25 backdrop-blur-md transition-[background-color,color,scale] duration-300 ease-smooth hover:bg-white hover:text-navy-950 active:scale-95 sm:right-5 sm:size-12 lg:right-6"
+      <div
+        role="group"
+        aria-label={locale === 'en' ? 'Choose a slide' : 'Choisir une diapositive'}
+        style={{ transform: 'none', rotate: '0deg' }}
+        className="absolute inset-x-0 bottom-0 z-20 flex flex-row items-center justify-center gap-1"
       >
-        <CaretRight size={18} weight="bold" aria-hidden="true" />
-      </button>
+        {heroSlides.map((slide, index) => {
+          const isActive = index === active
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={locale === 'en' ? `Show slide ${index + 1}: ${t(slide.title)}` : `Afficher la diapositive ${index + 1} : ${t(slide.title)}`}
+              aria-pressed={isActive}
+              style={{ transform: 'none', rotate: '0deg' }}
+              onClick={() => {
+                if (isActive) return
+                setSlideState((current) => ({ active: index, previous: current.active }))
+              }}
+              className="group flex h-4 w-10 shrink-0 items-center sm:w-14 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-navy-950"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'flex h-px w-full transition-colors duration-200 sm:h-0.5',
+                  'bg-navy-950/30 group-hover:bg-navy-950/60',
+                )}
+              >
+                <span
+                  className="block h-full bg-navy-950 transition-[width] duration-75"
+                  style={{ width: isActive ? `${progress * 100}%` : '0%' }}
+                />
+              </span>
+            </button>
+          )
+        })}
+      </div>
 
       {/* Le panneau DAE, toujours au premier plan : un autocollant posé sur la
           photo, pas un élément de celle-ci. En mobile, en haut à droite, dans
