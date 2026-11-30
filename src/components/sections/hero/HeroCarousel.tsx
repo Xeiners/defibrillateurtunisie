@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, CaretRight } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { CabinetModel } from '@/components/ui/CabinetModel'
 import { MorphingAedSign } from '@/components/ui/MorphingAedSign'
 import { usePrefersReducedMotion } from '@/animations/usePrefersReducedMotion'
@@ -18,7 +18,7 @@ const WIDE_QUERY = '(min-width: 64rem)'
  * sous le texte, par la gauche en grand écran, où elle est à côté.
  */
 const FADE_CLASS =
-  '[mask-image:linear-gradient(to_bottom,transparent,black_22%)] lg:[mask-image:linear-gradient(to_right,transparent_0,rgb(0_0_0/0.6)_14%,black_32%)]'
+  '[mask-image:linear-gradient(to_bottom,transparent,black_22%)] lg:[mask-image:linear-gradient(to_right,transparent_0,rgb(0_0_0/0.6)_8%,black_20%)]'
 
 /**
  * Le grand visuel du hero : les photos défilent en fondu, plein cadre, sur
@@ -94,9 +94,12 @@ export function HeroCarousel() {
                 loading={index === 0 ? 'eager' : 'lazy'}
                 fetchPriority={index === 0 ? 'high' : 'auto'}
                 decoding="async"
-                style={{ objectPosition: slide.focus }}
+                style={{ objectPosition: slide.fit === 'contain' ? '50% 50%' : slide.focus }}
                 className={cn(
-                  'size-full object-cover',
+                  'size-full',
+                  slide.fit === 'contain'
+                    ? 'bg-white object-contain pl-8 sm:pl-12 lg:pl-16'
+                    : 'object-cover',
                   !prefersReducedMotion && 'transition-transform duration-[7000ms] ease-out',
                   isActive || prefersReducedMotion ? 'scale-100' : 'scale-[1.08]',
                 )}
@@ -110,11 +113,11 @@ export function HeroCarousel() {
             pour que le texte reste lisible quelle que soit la photo. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-navy-950/85 via-navy-950/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-navy-950/55 via-navy-950/20 to-transparent"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_0%_100%,rgb(7_18_36/0.55),transparent_70%)] lg:bg-[radial-gradient(ellipse_55%_55%_at_100%_100%,rgb(7_18_36/0.6),transparent_75%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_0%_100%,rgb(7_18_36/0.3),transparent_70%)] lg:bg-[radial-gradient(ellipse_42%_38%_at_100%_100%,rgb(7_18_36/0.3),transparent_75%)]"
         />
       </div>
 
@@ -133,19 +136,12 @@ export function HeroCarousel() {
               isActive ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
-            <span className="absolute inset-x-4 bottom-28 pr-14 sm:inset-x-6 sm:bottom-40 sm:max-w-md sm:pr-0 lg:inset-x-auto lg:right-8 lg:bottom-10 lg:max-w-sm lg:text-right [text-shadow:0_1px_12px_rgb(7_18_36/0.55)]">
-              <span className="block text-[11px] font-bold tracking-[0.14em] text-white/90 uppercase">
-                {t('Inclus dans la location')}
-              </span>
-              <span className="mt-1 block text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-bold tracking-tight text-white">
+            <span className="absolute inset-x-4 bottom-28 pr-14 sm:inset-x-6 sm:bottom-40 sm:max-w-md sm:pr-0 lg:inset-x-8 lg:bottom-10 lg:max-w-none lg:text-right [text-shadow:0_1px_8px_rgb(7_18_36/0.35)]">
+              <span className="block text-[clamp(1.5rem,2.5vw,2.125rem)] leading-none font-bold tracking-tight text-white">
                 {t(slide.title)}
               </span>
-              <span className="mt-2 block text-[14px] leading-snug font-medium text-white sm:text-[15px]">
+              <span className="mt-1.5 block text-[13px] leading-snug font-medium text-white sm:text-[14px] lg:whitespace-nowrap">
                 {t(slide.caption)}
-              </span>
-              <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 [text-shadow:none] text-[13px] font-semibold text-navy-950 transition-colors group-hover:bg-urgent-600 group-hover:text-white group-focus-visible:ring-2 group-focus-visible:ring-white">
-                {t(slide.link.label)}
-                <ArrowRight size={13} weight="bold" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </span>
             </span>
           </a>
@@ -180,8 +176,8 @@ export function HeroCarousel() {
           du lien de la photo, sinon on ne pourrait pas la faire tourner. */}
       {/* Le cadre du modèle est plus large que l'armoire : décalé vers la
           gauche pour que l'armoire tombe à l'aplomb du panneau DAE. */}
-      <div className="absolute -bottom-2 -left-45 z-10 hidden w-80 lg:block xl:-left-47 xl:w-88">
-        <CabinetModel className="h-76 xl:h-84" />
+      <div className="absolute -bottom-2 -left-45 z-10 hidden w-64 lg:block xl:-left-42 xl:w-72">
+        <CabinetModel className="h-60 xl:h-64" />
       </div>
     </div>
   )

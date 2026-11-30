@@ -21,56 +21,56 @@ export type HeroSlide = {
    * plus large que haut : sans lui, une photo en portrait perdrait son sujet.
    */
   focus: string
+  /** `contain` keeps poster-style images fully visible. */
+  fit?: 'cover' | 'contain'
 }
 
 /**
- * Photos qui défilent dans la moitié droite du hero, en plein cadre : une par
- * service inclus dans la location, chacune menant à la partie du site qui en
- * parle.
+ * Visuels qui défilent dans la moitié droite du hero : les trois packs, puis
+ * l'armoire murale. Chaque visuel mène vers les offres.
  *
- * Que des PHOTOS : les visuels « pack », couverts de texte, ne supportent pas
- * d'être recadrés. La première est la plus légère, c'est celle qui s'affiche
- * au chargement.
+ * Les visuels des packs restent entiers dans le cadre ; l'armoire garde son
+ * cadrage photo. Le premier visuel s'affiche au chargement.
  */
 export const heroSlides: HeroSlide[] = [
   {
+    id: 'pack-confort',
+    src: '/caroussel/confort.jpg',
+    alt: 'Pack Confort avec défibrillateur ZOLL AED Plus, armoire et signalétique',
+    title: 'Pack Confort',
+    caption: 'ZOLL AED Plus, armoire et signalétique, avec formation offerte.',
+    link: { label: 'Voir les packs', href: '/#offres' },
+    focus: '50% 50%',
+    fit: 'contain',
+  },
+  {
+    id: 'pack-essentiel',
+    src: '/caroussel/essentiel.jpg',
+    alt: 'Défibrillateur Mindray BeneHeart C2 du pack Essentiel',
+    title: 'Pack Essentiel',
+    caption: 'Un défibrillateur semi-automatique, simple et prêt à l’emploi.',
+    link: { label: 'Voir les packs', href: '/#offres' },
+    focus: '50% 50%',
+    fit: 'contain',
+  },
+  {
+    id: 'pack-premium',
+    src: '/caroussel/premium.jpg',
+    alt: 'Défibrillateur Powerheart G5 du pack Premium',
+    title: 'Pack Premium',
+    caption: 'Défibrillateur entièrement automatique, pour une intervention guidée.',
+    link: { label: 'Voir les packs', href: '/#offres' },
+    focus: '50% 50%',
+    fit: 'contain',
+  },
+  {
     id: 'armoire',
     src: '/caroussel/image2.jpg',
-    alt: 'Armoire murale ZOLL avec son défibrillateur et sa signalétique, posée sur un mur',
+    alt: 'Défibrillateur ZOLL installé dans une armoire murale avec sa signalétique',
     title: 'Armoire murale',
     caption: 'Le défibrillateur protégé, visible et signalé.',
     link: { label: 'Voir les packs', href: '/#offres' },
-    // Armoire et panneaux occupent le centre de la photo, du tiers au 70 %.
     focus: '52% 50%',
-  },
-  {
-    id: 'installation',
-    src: '/caroussel/installation.jpg',
-    alt: 'Un technicien Cardio Life place le défibrillateur dans son armoire murale, à côté de la signalétique',
-    title: 'Installation',
-    caption: 'Posé chez vous par nos techniciens, au bon endroit.',
-    link: { label: 'Demander une pose', href: '/devis' },
-    // Le technicien et l'armoire occupent la moitié gauche de la photo.
-    focus: '45% 40%',
-  },
-  {
-    id: 'maintenance',
-    src: '/caroussel/MAINTENANCE.png',
-    alt: 'Armoire murale et défibrillateur Schiller posés sur une table avec leurs électrodes et leurs panneaux de fléchage DAE',
-    title: 'Maintenance',
-    caption: 'Électrodes, batterie, contrôles : toujours prêt.',
-    link: { label: 'Comment on l’entretient', href: '/faq#installation' },
-    // Armoire et appareil occupent le haut de la photo, du 20 au 90 %.
-    focus: '55% 30%',
-  },
-  {
-    id: 'formation',
-    src: '/caroussel/image1.png',
-    alt: 'Un collègue pratique un massage cardiaque dans un entrepôt, un défibrillateur posé à côté',
-    title: 'Formation',
-    caption: 'Vos équipes formées aux gestes qui sauvent.',
-    link: { label: 'Les gestes qui sauvent', href: '/#sauver-une-vie' },
-    focus: '45% 60%',
   },
 ]
 
