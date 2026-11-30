@@ -44,11 +44,6 @@ export function HeroCarousel() {
 
   const { active, previous } = slideState
   const total = heroSlides.length
-  const next = () =>
-    setSlideState((current) => ({
-      active: (current.active + 1) % total,
-      previous: current.active,
-    }))
 
   useEffect(() => {
     remainingRef.current = SLIDE_DURATION
