@@ -7,6 +7,7 @@ import { ROUTES, useRoute } from '@/router/route-context'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { PageCurtain } from '@/components/layout/PageCurtain'
+import { RouteMetadata } from '@/components/seo/RouteMetadata'
 import { LawNotice } from '@/components/sections/law/LawNotice'
 import { HomePage } from '@/pages/HomePage'
 import { QuotePage } from '@/pages/QuotePage'
@@ -60,6 +61,7 @@ function Shell() {
 
   return (
     <div ref={rootRef}>
+      <RouteMetadata path={path} />
       <Navbar />
       <main>{isQuotePage ? <QuotePage /> : path === ROUTES.faq ? <FaqPage /> : <HomePage />}</main>
       <Footer />

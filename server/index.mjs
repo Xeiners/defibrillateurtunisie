@@ -36,6 +36,12 @@ const SMTP_USER = configured(process.env.SMTP_USER)
 const SMTP_PASSWORD = configured(process.env.SMTP_PASSWORD)
 const MAIL_TO = configured(process.env.MAIL_TO) ?? SMTP_USER
 const MAIL_FROM_NAME = configured(process.env.MAIL_FROM_NAME) ?? 'Defibrillateur.TN'
+const ALLOWED_ORIGINS = new Set(
+  String(process.env.ALLOWED_ORIGINS ?? process.env.ALLOWED_ORIGIN ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+)
 const ALLOWED_ORIGIN = configured(process.env.ALLOWED_ORIGIN) ?? ''
 
 /** Longueurs maximales : un formulaire honnête tient largement dedans. */
@@ -94,15 +100,18 @@ const app = express()
 app.set('trust proxy', 1)
 app.use(express.json({ limit: '64kb' }))
 
-// Même domaine en production (le serveur web relaie `/api/devis`) : il n'y a
-// alors aucune origine croisée. `ALLOWED_ORIGIN` ne sert qu'au développement,
-// où le front tourne sur un autre port.
-if (ALLOWED_ORIGIN) {
+// Le front Vercel appelle ce service par le sous-domaine `api`. La liste
+// explicite d'origines autorisées évite d'ouvrir l'API à tous les sites.
+if (ALLOWED_ORIGINS.size > 0) {
   app.use((request, response, next) => {
-    response.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN)
-    response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-    if (request.method === 'OPTIONS') return response.sendStatus(204)
+    const origin = request.get('origin')
+    if (origin && ALLOWED_ORIGINS.has(origin)) {
+      response.setHeader('Access-Control-Allow-Origin', origin)
+      response.setHeader('Vary', 'Origin')
+      response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+      response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    }
+    if (request.method === 'OPTIONS') return response.sendStatus(origin && ALLOWED_ORIGINS.has(origin) ? 204 : 403)
     next()
   })
 }

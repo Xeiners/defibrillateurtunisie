@@ -1,0 +1,15 @@
+# API de devis, servie par le VPS 149.202.227.51.
+# Le DNS `api.defibrillateur.tn` doit pointer vers ce serveur avant de charger
+# cette configuration : Caddy obtiendra alors et renouvellera le certificat TLS.
+api.defibrillateur.tn {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8787
+}
+
+# Réservé pour le futur site CardioLife : ajouter ce bloc lorsque son application
+# tournera sur le VPS. Le DNS de cardiolife.tn pointera alors vers 149.202.227.51.
+# cardiolife.tn, www.cardiolife.tn {
+#	encode zstd gzip
+#	reverse_proxy 127.0.0.1:3000
+# }

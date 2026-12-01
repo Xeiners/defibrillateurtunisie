@@ -178,7 +178,9 @@ function initialLocale(): Locale {
   } catch {
     // The browser language remains a safe fallback when storage is unavailable.
   }
-  return window.navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+  // Le marché et les pages indexées sont francophones. Le sélecteur conserve
+  // ensuite le choix explicite de chaque visiteur dans le stockage local.
+  return 'fr'
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null)
@@ -193,16 +195,6 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       // The language still works for the current visit without persistence.
     }
     document.documentElement.lang = locale
-    document.title = locale === 'en'
-      ? 'Defibrillateur.TN · Defibrillator rental in Tunisia from 140 DT/month'
-      : 'Defibrillateur.TN · Location de défibrillateurs en Tunisie dès 140 DT/mois'
-
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (description) {
-      description.content = locale === 'en'
-        ? 'Tunisia’s leading defibrillator rental service. AED, installation, maintenance and training included for businesses, schools, restaurants and shops.'
-        : 'N°1 de la location de défibrillateurs en Tunisie. DAE installé, entretenu et formation incluse pour entreprises, écoles, restaurants et commerces.'
-    }
   }, [locale])
 
   const value = useMemo<LocaleContextValue>(() => ({

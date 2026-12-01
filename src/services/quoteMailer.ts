@@ -1,14 +1,13 @@
 /**
  * Adresse du service d'envoi.
  *
- * Par défaut `/api/devis`, sur le même domaine : le serveur web relaie vers le
- * petit service Node de `server/` (voir `server/README.md`). Aucune origine
- * croisée, donc aucun CORS à régler.
+ * En production, l’API vit sur le VPS derrière Caddy. `VITE_QUOTE_ENDPOINT`
+ * reste configurable pour les aperçus Vercel et le développement local.
  *
  * `VITE_QUOTE_ENDPOINT` permet de viser ailleurs — un autre port en
  * développement, un sous-domaine en production.
  */
-const ENDPOINT = import.meta.env.VITE_QUOTE_ENDPOINT ?? '/api/devis'
+const ENDPOINT = import.meta.env.VITE_QUOTE_ENDPOINT ?? 'https://api.defibrillateur.tn/api/devis'
 
 /** Une ligne de la sélection, telle qu'elle apparaîtra dans le mail. */
 export type QuotePackLine = {
