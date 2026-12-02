@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { flushSync } from 'react-dom'
 import { ScrollTrigger } from '@/animations/gsap'
 import { usePrefersReducedMotion } from '@/animations/usePrefersReducedMotion'
-import { startPageTransition } from '@/lib/page-transition'
 import { RouteContext, type RouteValue } from './route-context'
 
 /** Hauteur de la barre collante : les ancres s'arrêtent dessous. */
@@ -46,10 +44,8 @@ function anchorTop(hash: string) {
  * L'adresse est un vrai chemin (`/devis`) et non une ancre : l'hébergeur doit
  * renvoyer `index.html` pour toute adresse inconnue (voir `public/_redirects`).
  *
- * DEUX gestes, à ne pas confondre :
- *   - changer de PAGE passe derrière le volet (`startPageTransition`), au clic
- *     comme au bouton « précédent » ;
- *   - sauter à une ANCRE ne change pas de page : cela défile, et rien d'autre.
+ * Deux gestes à ne pas confondre : changer de page met immédiatement à jour
+ * le contenu ; sauter à une ancre reste un défilement dans la même page.
  */
 export function RouterProvider({ children }: { children: ReactNode }) {
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -62,23 +58,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     pathRef.current = nav.path
   }, [nav.path])
 
-  /**
-   * Remplacement d'une page par l'autre, à couvert.
-   *
-   * `flushSync` force React à écrire la nouvelle page IMMÉDIATEMENT : le volet
-   * commence à se relever dès que ce bloc rend la main, il faut donc que la
-   * page soit déjà en place ET déjà placée au bon endroit. Un `setState`
-   * ordinaire ne serait traité qu'après, et le volet découvrirait l'ancienne.
-   */
-  const changePage = useCallback(
-    (hash: string, apply: () => void) => {
-      startPageTransition(() => {
-        flushSync(apply)
-        window.scrollTo(0, anchorTop(hash))
-      }, !prefersReducedMotion)
-    },
-    [prefersReducedMotion],
-  )
+  /** Le changement de page reste volontairement instantané. */
+  const changePage = useCallback((_hash: string, apply: () => void) => {
+    apply()
+  }, [])
 
   const navigate = useCallback<RouteValue['navigate']>(
     (to, options) => {
@@ -169,8 +152,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
     window.scrollTo({
       top: anchorTop(nav.hash),
-      // Un saut d'ancre s'anime ; un changement de page se pose d'un coup —
-      // il a déjà été placé pendant la transition.
+    // Un saut d'ancre s'anime ; un changement de page se pose d'un coup.
       behavior: nav.samePage && !prefersReducedMotion ? 'smooth' : 'auto',
     })
   }, [nav, prefersReducedMotion])

@@ -42,8 +42,7 @@ export type Contact = {
 }
 
 export const contact: Contact = {
-  // TODO client : confirmer le domaine réel.
-  email: 'contact@defib.tn',
+  email: 'info@cardiolife.tn',
   phone: '53 629 252',
   phoneAlt: '31 119 719',
   city: 'Tunis, Tunisie',
