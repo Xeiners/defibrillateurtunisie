@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { IconContext } from '@phosphor-icons/react'
 import { useScrollEffects } from '@/animations/useScrollEffects'
 import { QuoteProvider } from '@/components/quote/QuoteProvider'
@@ -13,6 +13,8 @@ import { HomePage } from '@/pages/HomePage'
 import { QuotePage } from '@/pages/QuotePage'
 import { FaqPage } from '@/pages/FaqPage'
 import { ModelViewerPage } from '@/pages/ModelViewerPage'
+import { ComingSoonPage } from '@/pages/ComingSoonPage'
+import { isSitePreview } from '@/config/release'
 
 /**
  * Trois pages : l'accueil, le devis et la FAQ.
@@ -23,6 +25,16 @@ import { ModelViewerPage } from '@/pages/ModelViewerPage'
  * page.
  */
 export default function App() {
+  const [isUnlocked, setIsUnlocked] = useState(() => !isSitePreview)
+
+  if (!isUnlocked) {
+    return (
+      <IconContext.Provider value={{ weight: 'regular', mirrored: false }}>
+        <ComingSoonPage onUnlock={() => setIsUnlocked(true)} />
+      </IconContext.Provider>
+    )
+  }
+
   return (
     <RouterProvider>
       <QuoteProvider>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { faqCategories } from '@/data/faq'
+import { isSitePreview } from '@/config/release'
 import { ROUTES } from '@/router/route-context'
 
 const SITE_URL = 'https://defibrillateur.tn'
@@ -63,7 +64,7 @@ export function RouteMetadata({ path }: { path: string }) {
     const url = `${SITE_URL}${page.path}`
     document.title = page.title
     setMeta('meta[name="description"]', 'name', page.description)
-    setMeta('meta[name="robots"]', 'name', page.robots)
+    setMeta('meta[name="robots"]', 'name', isSitePreview ? 'noindex, nofollow' : page.robots)
     setMeta('meta[property="og:title"]', 'property', page.title)
     setMeta('meta[property="og:description"]', 'property', page.description)
     setMeta('meta[property="og:url"]', 'property', url)
