@@ -1,9 +1,19 @@
-# API de devis, servie par le VPS 149.202.227.51.
-# Le DNS `api.defibrillateur.tn` doit pointer vers ce serveur avant de charger
-# cette configuration : Caddy obtiendra alors et renouvellera le certificat TLS.
-api.defibrillateur.tn {
-	encode zstd gzip
+www.defibrillateur.tn {
+	redir https://defibrillateur.tn{uri} permanent
+}
 
+defibrillateur.tn {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	reverse_proxy 127.0.0.1:8080
+}
+
+# API de devis Docker, uniquement exposée localement puis relayée par Caddy.
+api.defibrillateur.tn {
 	reverse_proxy 127.0.0.1:8787
 }
 
